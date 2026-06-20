@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>19 meses 💖</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#22063a;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text:#f5f7ff;
+      --muted: rgba(245,247,255,.75);
+      --accent:#ff4fa3;
+      --accent2:#7c5cff;
+      --good:#3cf2c1;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 20%, rgba(255,79,163,.25), transparent 55%),
+        radial-gradient(800px 450px at 85% 25%, rgba(124,92,255,.25), transparent 55%),
+        radial-gradient(700px 380px at 50% 90%, rgba(60,242,193,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    .noise{
+      position:fixed;inset:0;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.08;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px 16px 44px;
+      position:relative;
+    }
+
+    .card{
+      width:min(980px, 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      border-radius:26px;
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .topGlow{
+      position:absolute;
+      width:560px;height:560px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,79,163,.45), transparent 60%);
+      top:-300px; right:-260px;
+      filter: blur(1px);
+      opacity:.65;
+      pointer-events:none;
+    }
+
+    .topGlow2{
+      position:absolute;
+      width:520px;height:520px;
+      border-radius:50%;
+      background: radial-gradient(circle at 40% 40%, rgba(124,92,255,.45), transparent 60%);
+      bottom:-320px; left:-260px;
+      opacity:.55;
+      pointer-events:none;
+    }
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      padding:8px 6px 18px;
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+
+    .brand{
+      display:flex;gap:12px;align-items:center;
+    }
+
+    .heart{
+      width:44px;height:44px;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(255,79,163,.35), rgba(124,92,255,.25));
+      border:1px solid rgba(255,255,255,.18);
+      display:grid;place-items:center;
+      box-shadow: 0 12px 30px rgba(255,79,163,.18);
+      animation: floaty 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floaty{
+      0%,100%{transform: translateY(0)}
+      50%{transform: translateY(-6px)}
+    }
+
+    .brand h1{
+      margin:0;
+      font-size: clamp(22px, 3.2vw, 34px);
+      letter-spacing: .2px;
+      line-height:1.05;
+    }
+    .brand p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size: 14px;
+      line-height:1.3;
+    }
+
+    .badge{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:6px;
+      text-align:right;
+    }
+
+    .pill{
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      color: rgba(245,247,255,.92);
+      font-weight:700;
+      letter-spacing:.3px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .pill .spark{
+      width:10px;height:10px;border-radius:50%;
+      background: var(--good);
+      box-shadow: 0 0 0 6px rgba(60,242,193,.12);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      padding:18px 6px 8px;
+    }
+
+    @media (max-width: 860px){
+      .grid{grid-template-columns:1fr;}
+      header{flex-direction:column; align-items:flex-start}
+      .badge{align-items:flex-start; text-align:left}
+    }
+
+    .section{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .count{
+      display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+      margin-bottom:8px;
+    }
+
+    .count .months{
+      font-size: clamp(44px, 6vw, 66px);
+      font-weight: 900;
+      line-height:1;
+      letter-spacing:-.02em;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .count .label{
+      color:var(--muted);
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+    }
+
+    .message{
+      margin:10px 0 0;
+      font-size: clamp(16px, 1.7vw, 18px);
+      line-height:1.6;
+    }
+
+    .quote{
+      margin-top:14px;
+      color: rgba(245,247,255,.92);
+      padding:12px 12px;
+      border-radius:14px;
+      background: rgba(255,255,255,.07);
+      border:1px dashed rgba(255,255,255,.18);
+    }
+
+    .quote strong{color:#fff}
+
+    .timeline{
+      margin-top:14px;
+      display:grid;
+      gap:10px;
+    }
+
+    .event{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:12px;
+      border-radius:14px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    .dot{
+      width:12px;height:12px;border-radius:50%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      margin-top:4px;
+      box-shadow: 0 0 0 5px rgba(255,79,163,.10);
+      flex:0 0 auto;
+    }
+
+    .event h3{
+      margin:0;
+      font-size:14px;
+      letter-spacing:.2px;
+    }
+    .event p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .cta{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    button{
+      cursor:pointer;
+      border:0;
+      border-radius:14px;
+      padding:12px 14px;
+      font-weight:800;
+      letter-spacing:.2px;
+      color:#0b1020;
+      background: linear-gradient(135deg, #ff4fa3, #7c5cff);
+      box-shadow: 0 18px 40px rgba(124,92,255,.18);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    button:hover{transform: translateY(-1px); filter: brightness(1.05)}
+    button:active{transform: translateY(0)}
+
+    .secondary{
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      color: rgba(245,247,255,.95);
+      box-shadow:none;
+    }
+
+    .small{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    .heartLane{
+      position:relative;
+      height:140px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      overflow:hidden;
+    }
+
+    .heartLane .floatHeart{
+      position:absolute;
+      top:110px;
+      font-size: 22px;
+      opacity:.0;
+      transform: translateY(0) translateX(0) scale(.9);
+      animation: rise 2.3s ease-in forwards;
+      filter: drop-shadow(0 10px 18px rgba(255,79,163,.20));
+      will-change: transform, opacity;
+    }
+
+    @keyframes rise{
+      0%{opacity:0; transform: translateY(20px) translateX(0) scale(.9)}
+      15%{opacity:1}
+      100%{opacity:0; transform: translateY(-170px) translateX(var(--dx)) scale(1.2)}
+    }
+
+    footer{
+      margin-top:16px;
+      padding:10px 8px 0;
+      color: rgba(245,247,255,.6);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      border-top:1px solid rgba(255,255,255,.12);
+    }
+
+    .sr-only{
+      position:absolute;
+      width:1px;height:1px;
+      padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0,0,0,0);
+      white-space:nowrap;border:0;
+    }
+
+    .fadeIn{
+      animation: fadeIn .7s ease both;
+    }
+    @keyframes fadeIn{from{opacity:0; transform: translateY(6px)} to{opacity:1; transform: translateY(0)}}
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <div class="card fadeIn" role="document">
+      <div class="topGlow" aria-hidden="true"></div>
+      <div class="topGlow2" aria-hidden="true"></div>
+
+      <header>
+        <div class="brand">
+          <div class="heart" aria-hidden="true">💖</div>
+          <div>
+            <h1>19 meses llenos de amor</h1>
+            <p>con mucho amor, un poquito de magia y muchísimas ganas de seguir a tu lado mi amor.</p>
+          </div>
+        </div>
+        <div class="badge">
+          <div class="pill"><span class="spark" aria-hidden="true"></span> Nuestro tiempo juntos</div>
+          <div style="color:rgba(245,247,255,.7);font-size:13px; font-weight:700;">Gracias por elegirme</div>
+        </div>
+      </header>
+
+      <section class="grid">
+        <section class="section" aria-label="Mensaje principal">
+          <div class="count">
+            <div>
+              <div class="months" id="months">19</div>
+              <div class="label">meses</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="label">♥</div>
+              <div style="color: rgba(245,247,255,.85); font-weight:800; font-size:14px;">para mi novio</div>
+            </div>
+          </div>
+
+          <p class="message" id="msg">
+            Amor, hoy celebramos <strong>19 meses</strong> de momentos increibles, risas, abrazos y momentos que se quedan.
+            Gracias por tu paciencia, tu cariño y por ser mi lugar seguro y mi felicidad❤️💙✨.
+          </p>
+
+          <div class="quote">
+            <strong>Promesa:</strong> seguir a tu lado construyendo nuestra historia de amor y tener en la mente lo bonito y con lo que venga
+            paso a paso, mes a mes.
+          </div>
+
+          <div class="timeline" aria-label="Nuestro viaje">
+            <div class="event">
+              <div class="dot" aria-hidden="true"></div>
+              <div>
+                <h3>Mes a mes, crecemos</h3>
+                <p>Me pone feliz como cada mes creemos y nos hacemos mucho mas fuertes.</p>
+              </div>
+            </div>
+            <div class="event">
+              <div class="dot" aria-hidden="true"></div>
+              <div>
+                <h3>Felicidad que curan</h3>
+                <p>Contigo, todo es felicidad, alegria, es mi curita en mis momentos malos, es mi mayor felicidad.</p>
+              </div>
+            </div>
+            <div class="event">
+              <div class="dot" aria-hidden="true"></div>
+              <div>
+                <h3>Mi corazon te pertenece</h3>
+                <p>Gracias por seguir a mi lado, gracias por hacer feliz a mi corazon gracias por todooo.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side" aria-label="Interacción">
+          <section class="section cta">
+            <h2 style="margin:0; font-size:16px; letter-spacing:.2px;">Un mensaje especial</h2>
+            <p class="small" style="margin-top:0;">
+              Toca el botón para que aparezca otro mensajito❤️✨💙.
+            </p>
+
+            <button id="nextBtn" type="button">Siguiente mensaje</button>
+            <button class="secondary" id="copyBtn" type="button">Copiar texto por si quiere guardar mis palabras en su corazon</button>
+
+            <p class="small" id="copied" style="display:none; color: rgba(60,242,193,.9); font-weight:800;">Mensaje llegado a su corazon❤️</p>
+
+            <div class="heartLane" aria-hidden="true" id="lane"></div>
+            <p class="small">Con mucho amor, tu novio Gael❤️✨💙</p>
+          </section>
+        </aside>
+      </section>
+
+      <footer>
+        <div>Hecho con amor para celebrar 19 meses de aventuras💙✨❤️</div>
+        <div id="stamp">Hoy es el dia especial <span id="date"></span></div>
+      </footer>
+
+      <div class="sr-only" aria-live="polite" id="ariaLive"></div>
+    </div>
+  </main>
+
+  <script>
+    const messages = [
+      "Amorchito, gracias por estar conmigo. Contigo todo se siente más hermoso.",
+      "Tu forma de querer me hace sentir seguro, alegre. Te amo más de lo que puedo explicar.",
+      "Vamos por mas risas, mas sonrisas, más aventuras y más momentos únicos. Aquí estoy y aqui estare siempre.",
+      "19 meses… y los que faltan. Voy contigo hasta donde sea.",
+    ];
+
+    // Mensaje principal ya está en el HTML; este es el carrusel extra.
+    let i = 0;
+
+    const msgEl = document.getElementById('msg');
+    const nextBtn = document.getElementById('nextBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const copiedEl = document.getElementById('copied');
+    const lane = document.getElementById('lane');
+    const ariaLive = document.getElementById('ariaLive');
+
+    function launchHearts(){
+      const count = 10;
+      for(let k=0;k<count;k++){
+        const span = document.createElement('div');
+        span.className = 'floatHeart';
+        span.textContent = k%3===0 ? '💖' : (k%3===1 ? '✨' : '♥');
+        const left = 10 + Math.random()*80;
+        const dx = (Math.random()*2-1) * 120;
+        span.style.left = left + '%';
+        span.style.setProperty('--dx', dx + 'px');
+        span.style.animationDelay = (Math.random()*0.25) + 's';
+        span.style.top = (100 + Math.random()*10) + 'px';
+        lane.appendChild(span);
+        span.addEventListener('animationend', ()=> span.remove());
+      }
+    }
+
+    nextBtn.addEventListener('click', async () => {
+      i = (i + 1) % messages.length;
+      msgEl.innerHTML = `<strong>19 meses</strong>… ${messages[i]}`;
+      launchHearts();
+      ariaLive.textContent = 'Nuevo mensaje mostrado';
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = `Amorchito, hoy celebramos 19 meses. Gracias por todo lo hermsoo gracias por cudarme de verdad agardesco al destino de que llegaras a mi vida, te amoooo❤️✨💙`;
+      try{
+        await navigator.clipboard.writeText(text);
+        copiedEl.style.display = 'block';
+        setTimeout(()=> copiedEl.style.display = 'none', 1300);
+      }catch(e){
+        alert('No se pudo copiar automáticamente. Puedes copiar el texto manualmente.');
+      }
+    });
+
+    // Fecha
+    document.getElementById('date').textContent = new Date().toLocaleDateString('es-ES', {year:'numeric', month:'long', day:'numeric'});
+
+    // Confetti-like hearts on load
+    window.addEventListener('load', ()=>{
+      setTimeout(launchHearts, 400);
+    });
+  </script>
+</body>
+</html>
+
